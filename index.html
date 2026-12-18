@@ -4,211 +4,563 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="QuickNest Tools offers free online calculators, text tools, student tools and business utilities. Fast, simple and easy to use.">
-<meta name="keywords" content="free online tools, percentage calculator, age calculator, discount calculator, word counter">
-<meta name="theme-color" content="#101827">
-<title>QuickNest Tools - Free Online Tools & Calculators</title>
+
+<title>QuickNest Tools | Free Online Calculators & Smart Tools</title>
+<meta name="description" content="Discover free online calculators and smart tools at QuickNest Tools. Calculate percentages, discounts, age and more. Fast, simple and easy to use.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#101c2c">
 
 <style>
+:root {
+  --navy:#101c2c;
+  --navy2:#1b3045;
+  --green:#16a085;
+  --green-dark:#117a65;
+  --bg:#f5f8fa;
+  --white:#ffffff;
+  --text:#182635;
+  --muted:#6b7b8b;
+  --border:#e5ebef;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033;line-height:1.6}
-header{background:#101827;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:#65d6b2}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(130deg,#101827,#263c60);color:white}
-.hero h1{font-size:38px;margin-bottom:12px}
-.hero p{color:#d2dbea;margin-bottom:25px}
-.search{width:min(500px,95%);padding:15px;border:0;border-radius:9px;font-size:16px}
-.container{max-width:1100px;margin:40px auto;padding:0 20px}
-.section-title{font-size:25px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;border:1px solid #e6eaf0;border-radius:12px;padding:22px;box-shadow:0 3px 12px #15243a08}
-.card h3{margin:8px 0}
-.card p{color:#687386;font-size:14px}
-.card button,.tool button{background:#147e69;color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer;margin-top:13px}
-.card button:hover,.tool button:hover{background:#105e50}
-.tool{display:none;background:white;padding:25px;border-radius:12px;margin-top:25px;border:1px solid #e6eaf0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo{
+  font-size:24px;
+  font-weight:800;
+  color:#62d8b5;
+  letter-spacing:-.6px;
+}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:14px;color:#e0e8ef}
+nav a:hover{color:#62d8b5}
+
+.hero{
+  background:linear-gradient(130deg,#101c2c,#203f55);
+  color:white;
+  text-align:center;
+  padding:85px 20px 75px;
+}
+.hero .tag{
+  display:inline-block;
+  background:#ffffff18;
+  border:1px solid #ffffff30;
+  color:#7be2c3;
+  border-radius:30px;
+  padding:7px 15px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(32px,5vw,49px);
+  line-height:1.2;
+  max-width:750px;
+  margin:0 auto 17px;
+}
+.hero p{
+  color:#d0dce5;
+  max-width:600px;
+  margin:0 auto 28px;
+  font-size:16px;
+}
+.search-wrap{
+  max-width:570px;
+  margin:auto;
+  position:relative;
+}
+.search-wrap input{
+  width:100%;
+  padding:17px 20px;
+  border:0;
+  outline:none;
+  border-radius:10px;
+  background:white;
+  color:var(--text);
+  font-size:15px;
+  box-shadow:0 8px 25px #0002;
+}
+.search-hint{
+  color:#c0d0dd;
+  font-size:12px;
+  margin-top:12px;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin:55px auto;
+}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:24px;
+}
+.section-heading h2{font-size:27px;line-height:1.3}
+.section-heading p{color:var(--muted);font-size:14px;margin-top:5px}
+
+.categories{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:25px;
+}
+.category{
+  padding:9px 17px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:13px;
+  color:#526273;
+}
+.category.active,.category:hover{
+  background:var(--green);
+  border-color:var(--green);
+  color:white;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.card{
+  background:white;
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #1826350e;
+  border-color:#b7ded3;
+}
+.card-icon{
+  width:47px;height:47px;
+  border-radius:12px;
+  background:#e8f7f2;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  margin-bottom:17px;
+}
+.card h3{font-size:18px;margin-bottom:7px}
+.card p{font-size:13px;color:var(--muted);margin-bottom:17px;flex:1}
+.card button,.action{
+  background:var(--green);
+  border:0;
+  color:white;
+  padding:11px 17px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13px;
+}
+.card button:hover,.action:hover{background:var(--green-dark)}
+
+.tool{
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:30px;
+  margin-top:30px;
+  scroll-margin-top:20px;
+}
 .tool.active{display:block}
-.tool input,.tool textarea,.tool select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
-.tool textarea{min-height:110px}
-.result{margin-top:15px;color:#147e69;font-weight:bold}
-footer{background:#101827;color:#dbe3ef;text-align:center;padding:30px 15px;margin-top:60px}
-footer a{color:#65d6b2;margin:0 8px}
-@media(max-width:600px){.hero h1{font-size:29px}header{justify-content:center}nav a{margin:5px}}
+.tool h2{margin-bottom:8px}
+.tool p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.tool input,.tool textarea{
+  width:100%;
+  border:1px solid #d8e0e7;
+  border-radius:8px;
+  padding:13px;
+  margin:7px 0 13px;
+  outline:none;
+}
+.tool input:focus,.tool textarea:focus{border-color:var(--green)}
+.tool textarea{min-height:110px;resize:vertical}
+.tool label{font-size:13px;font-weight:bold}
+.result{
+  background:#e9f8f3;
+  color:#116b56;
+  padding:13px;
+  border-radius:8px;
+  margin-top:15px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+.close-tool{
+  float:right;
+  border:0;
+  background:#edf1f5;
+  padding:7px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.feature{
+  padding:24px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.feature span{font-size:25px}
+.feature h3{margin:12px 0 5px;font-size:17px}
+.feature p{color:var(--muted);font-size:13px}
+
+.about-box{
+  background:white;
+  border:1px solid var(--border);
+  padding:35px;
+  border-radius:14px;
+}
+.about-box h2{margin-bottom:12px}
+.about-box p{color:var(--muted);max-width:850px}
+
+.faq-item{
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
+}
+.faq-item h3{font-size:16px;margin-bottom:6px}
+.faq-item p{font-size:14px;color:var(--muted)}
+
+footer{
+  background:var(--navy);
+  color:#d2dce5;
+  padding:40px 7%;
+  text-align:center;
+}
+footer .logo{margin-bottom:12px}
+footer p{font-size:13px;margin:7px 0}
+footer a{color:#76dfbd;margin:0 8px}
+footer .copyright{margin-top:20px;color:#9aabba}
+
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .features{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ header{flex-direction:column;padding:17px}
+ nav{gap:15px;flex-wrap:wrap;justify-content:center}
+ .hero{padding:65px 18px}
+ .grid{grid-template-columns:1fr}
+ .section-heading{align-items:flex-start;flex-direction:column}
+ .container{margin:40px auto}
+ .tool{padding:20px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="logo">QuickNest Tools</div>
+  <a class="logo" href="#">QuickNest Tools</a>
   <nav>
     <a href="#">Home</a>
     <a href="#tools">All Tools</a>
     <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <section class="hero">
-  <h1>Free Online Tools for Everyone</h1>
-  <p>Smart, simple and useful tools to make your daily work easier.</p>
-  <input class="search" id="search" placeholder="Search your favorite tool..." oninput="filterTools()">
+  <div class="tag">✨ Simple Tools. Smarter Everyday.</div>
+  <h1>Everything You Need, All in One Place</h1>
+  <p>Explore free online calculators and smart tools designed to make your everyday tasks faster and easier.</p>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="🔍 Search calculators and tools..." oninput="filterTools()">
+  </div>
+  <div class="search-hint">Free to use · Simple interface · No registration required</div>
 </section>
 
-<main class="container" id="tools">
-  <h2 class="section-title">Explore Our Free Tools</h2>
+<main>
 
-  <div class="grid" id="toolGrid">
-    <div class="card" data-name="percentage calculator">
-      <h3>📊 Percentage Calculator</h3>
-      <p>Calculate percentages quickly and easily.</p>
-      <button onclick="openTool('percentage')">Use Tool</button>
-    </div>
-
-    <div class="card" data-name="discount calculator">
-      <h3>🏷️ Discount Calculator</h3>
-      <p>Calculate sale prices and savings.</p>
-      <button onclick="openTool('discount')">Use Tool</button>
-    </div>
-
-    <div class="card" data-name="age calculator">
-      <h3>🎂 Age Calculator</h3>
-      <p>Find your age from your date of birth.</p>
-      <button onclick="openTool('age')">Use Tool</button>
-    </div>
-
-    <div class="card" data-name="word counter">
-      <h3>📝 Word Counter</h3>
-      <p>Count words and characters in your text.</p>
-      <button onclick="openTool('words')">Use Tool</button>
-    </div>
-
-    <div class="card" data-name="case converter">
-      <h3>🔠 Case Converter</h3>
-      <p>Convert text into uppercase or lowercase.</p>
-      <button onclick="openTool('case')">Use Tool</button>
+<section class="container" id="tools">
+  <div class="section-heading">
+    <div>
+      <h2>Explore Our Tools</h2>
+      <p>Choose a tool and get your result in seconds.</p>
     </div>
   </div>
 
+  <div class="categories">
+    <button class="category active" onclick="categoryFilter('all',this)">All Tools</button>
+    <button class="category" onclick="categoryFilter('calculator',this)">Calculators</button>
+    <button class="category" onclick="categoryFilter('text',this)">Text Tools</button>
+  </div>
+
+  <div class="grid" id="toolGrid">
+
+    <article class="card" data-name="percentage calculator" data-category="calculator">
+      <div class="card-icon">📊</div>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate percentages quickly and accurately.</p>
+      <button onclick="openTool('percentage')">Use Calculator →</button>
+    </article>
+
+    <article class="card" data-name="discount calculator" data-category="calculator">
+      <div class="card-icon">🏷️</div>
+      <h3>Discount Calculator</h3>
+      <p>Find sale prices and calculate your savings.</p>
+      <button onclick="openTool('discount')">Use Calculator →</button>
+    </article>
+
+    <article class="card" data-name="age calculator" data-category="calculator">
+      <div class="card-icon">🎂</div>
+      <h3>Age Calculator</h3>
+      <p>Calculate your age in years, months and days.</p>
+      <button onclick="openTool('age')">Use Calculator →</button>
+    </article>
+
+    <article class="card" data-name="word counter" data-category="text">
+      <div class="card-icon">📝</div>
+      <h3>Word Counter</h3>
+      <p>Count words and characters in your text.</p>
+      <button onclick="openTool('words')">Use Tool →</button>
+    </article>
+
+    <article class="card" data-name="case converter" data-category="text">
+      <div class="card-icon">🔠</div>
+      <h3>Case Converter</h3>
+      <p>Change text into uppercase, lowercase or title case.</p>
+      <button onclick="openTool('case')">Use Tool →</button>
+    </article>
+
+  </div>
+
   <section class="tool" id="percentage">
+    <button class="close-tool" onclick="closeTools()">✕ Close</button>
     <h2>Percentage Calculator</h2>
-    <input type="number" id="p1" placeholder="Enter percentage">
-    <input type="number" id="p2" placeholder="Enter total number">
-    <button onclick="percentage()">Calculate</button>
-    <div class="result" id="r1"></div>
+    <p>Find what percentage of a number is.</p>
+    <label>Percentage (%)</label>
+    <input type="number" id="p1" placeholder="Example: 20">
+    <label>Total number</label>
+    <input type="number" id="p2" placeholder="Example: 500">
+    <button class="action" onclick="percentage()">Calculate</button>
+    <div class="result" id="r1" aria-live="polite"></div>
   </section>
 
   <section class="tool" id="discount">
+    <button class="close-tool" onclick="closeTools()">✕ Close</button>
     <h2>Discount Calculator</h2>
-    <input type="number" id="price" placeholder="Original price">
-    <input type="number" id="discountRate" placeholder="Discount percentage">
-    <button onclick="discount()">Calculate Discount</button>
-    <div class="result" id="r2"></div>
+    <p>Calculate the final price after a discount.</p>
+    <label>Original price</label>
+    <input type="number" id="price" placeholder="Example: 1000">
+    <label>Discount percentage</label>
+    <input type="number" id="discountRate" placeholder="Example: 20">
+    <button class="action" onclick="discount()">Calculate Discount</button>
+    <div class="result" id="r2" aria-live="polite"></div>
   </section>
 
   <section class="tool" id="age">
+    <button class="close-tool" onclick="closeTools()">✕ Close</button>
     <h2>Age Calculator</h2>
+    <p>Enter your date of birth to calculate your age.</p>
     <label>Date of birth</label>
     <input type="date" id="dob">
-    <button onclick="calculateAge()">Calculate Age</button>
-    <div class="result" id="r3"></div>
+    <button class="action" onclick="calculateAge()">Calculate Age</button>
+    <div class="result" id="r3" aria-live="polite"></div>
   </section>
 
   <section class="tool" id="words">
+    <button class="close-tool" onclick="closeTools()">✕ Close</button>
     <h2>Word Counter</h2>
-    <textarea id="wordText" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
-    <div class="result" id="r4">Words: 0 | Characters: 0</div>
+    <p>Type or paste your text below.</p>
+    <textarea id="wordText" placeholder="Enter your text here..." oninput="countWords()"></textarea>
+    <div class="result" id="r4" aria-live="polite">Words: 0 | Characters: 0</div>
   </section>
 
   <section class="tool" id="case">
+    <button class="close-tool" onclick="closeTools()">✕ Close</button>
     <h2>Text Case Converter</h2>
+    <p>Convert your text into your preferred case.</p>
     <textarea id="caseText" placeholder="Enter your text..."></textarea>
-    <button onclick="convertCase('upper')">UPPERCASE</button>
-    <button onclick="convertCase('lower')">lowercase</button>
-    <button onclick="convertCase('title')">Title Case</button>
-    <div class="result" id="r5"></div>
+    <button class="action" onclick="convertCase('upper')">UPPERCASE</button>
+    <button class="action" onclick="convertCase('lower')">lowercase</button>
+    <button class="action" onclick="convertCase('title')">Title Case</button>
+    <div class="result" id="r5" aria-live="polite">Your converted text will appear above.</div>
   </section>
-</main>
+</section>
+
+<section class="container">
+  <div class="section-heading">
+    <div>
+      <h2>Why Use QuickNest Tools?</h2>
+      <p>Designed to make everyday tasks easier.</p>
+    </div>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <span>⚡</span>
+      <h3>Fast & Simple</h3>
+      <p>Get useful results with an easy-to-use interface.</p>
+    </div>
+    <div class="feature">
+      <span>🔓</span>
+      <h3>Free Access</h3>
+      <p>Use our available tools without creating an account.</p>
+    </div>
+    <div class="feature">
+      <span>📱</span>
+      <h3>Mobile Friendly</h3>
+      <p>Access the website on desktop, tablet and mobile devices.</p>
+    </div>
+  </div>
+</section>
 
 <section class="container" id="about">
-  <h2 class="section-title">About QuickNest Tools</h2>
-  <p>QuickNest Tools is a free online tools platform designed to make everyday calculations and text tasks easier. Our goal is to provide simple, useful and accessible tools for everyone.</p>
+  <div class="about-box">
+    <h2>About QuickNest Tools</h2>
+    <p>QuickNest Tools is an online platform offering simple and practical digital tools for everyday tasks. From basic calculations to text utilities, our aim is to make useful online resources easy to access and understand.</p>
+  </div>
+</section>
+
+<section class="container" id="faq">
+  <div class="section-heading">
+    <div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Learn more about using QuickNest Tools.</p>
+    </div>
+  </div>
+  <div class="faq-item">
+    <h3>Are QuickNest Tools free to use?</h3>
+    <p>Yes. The tools currently available on our website are free to use.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Do I need to create an account?</h3>
+    <p>No account is required to use the available tools.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I use QuickNest Tools on my phone?</h3>
+    <p>Yes. The website is designed to work on mobile phones, tablets and computers.</p>
+  </div>
 </section>
 
 <section class="container" id="contact">
-  <h2 class="section-title">Contact Us</h2>
-  <p>Have feedback or suggestions? Contact our website team at your contact email address.</p>
-  <p><strong>Email:</strong> Add your real contact email before publishing.</p>
+  <div class="about-box">
+    <h2>Contact QuickNest Tools</h2>
+    <p>Have a suggestion, question or feedback? We would love to hear from you.</p>
+    <p style="margin-top:12px">Please add your real contact email address here before publishing.</p>
+  </div>
 </section>
 
+</main>
+
 <footer>
-  <p>© 2026 QuickNest Tools. All rights reserved.</p>
+  <div class="logo">QuickNest Tools</div>
+  <p>Simple Tools. Smarter Everyday.</p>
   <p>
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms & Conditions</a>
   </p>
-  <p>Free tools for a smarter everyday life.</p>
+  <p class="copyright">© 2026 QuickNest Tools. All rights reserved.</p>
 </footer>
 
 <script>
 function openTool(id){
- document.querySelectorAll('.tool').forEach(t=>t.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.tool').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function closeTools(){
+  document.querySelectorAll('.tool').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tools').scrollIntoView({behavior:'smooth'});
 }
 
 function filterTools(){
- let q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(c=>{
-  c.style.display=c.dataset.name.includes(q)?'block':'none';
- });
+  const q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=c.dataset.name.includes(q)?'flex':'none';
+  });
+}
+
+function categoryFilter(category,button){
+  document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(category==='all'||c.dataset.category===category)?'flex':'none';
+  });
+  document.getElementById('search').value='';
 }
 
 function percentage(){
- let a=Number(document.getElementById('p1').value);
- let b=Number(document.getElementById('p2').value);
- document.getElementById('r1').textContent=
- (b && a>=0)?a+'% of '+b+' = '+(a*b/100):'Please enter valid numbers.';
+  const a=document.getElementById('p1').value;
+  const b=document.getElementById('p2').value;
+  const r=document.getElementById('r1');
+  if(a===''||b===''||!Number.isFinite(Number(a))||!Number.isFinite(Number(b))){
+    r.textContent='Please enter valid numbers.';return;
+  }
+  r.textContent=Number(a)+'% of '+Number(b)+' = '+(Number(a)*Number(b)/100);
 }
 
 function discount(){
- let p=Number(document.getElementById('price').value);
- let d=Number(document.getElementById('discountRate').value);
- let r=document.getElementById('r2');
- if(p>0 && d>=0 && d<=100){
-  r.textContent='You save: '+(p*d/100).toFixed(2)+' | Final price: '+(p-p*d/100).toFixed(2);
- }else r.textContent='Enter a price and discount between 0 and 100.';
+  const p=document.getElementById('price').value;
+  const d=document.getElementById('discountRate').value;
+  const r=document.getElementById('r2');
+  if(p===''||d===''||Number(p)<0||Number(d)<0||Number(d)>100){
+    r.textContent='Enter a valid price and a discount from 0 to 100.';return;
+  }
+  r.textContent='You save: '+(Number(p)*Number(d)/100).toFixed(2)+' | Final price: '+(Number(p)*(1-Number(d)/100)).toFixed(2);
 }
 
 function calculateAge(){
- let dob=document.getElementById('dob').value;
- let r=document.getElementById('r3');
- if(!dob){r.textContent='Please select your date of birth.';return;}
- let birth=new Date(dob+'T00:00:00');
- let today=new Date();
- if(birth>today){r.textContent='Date of birth cannot be in the future.';return;}
- let years=today.getFullYear()-birth.getFullYear();
- let months=today.getMonth()-birth.getMonth();
- let days=today.getDate()-birth.getDate();
- if(days<0){months--;days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();}
- if(months<0){years--;months+=12;}
- r.textContent=years+' years, '+months+' months, '+days+' days';
+  const value=document.getElementById('dob').value;
+  const r=document.getElementById('r3');
+  if(!value){r.textContent='Please select your date of birth.';return;}
+  const birth=new Date(value+'T00:00:00');
+  const today=new Date();
+  if(birth>today){r.textContent='Date of birth cannot be in the future.';return;}
+  let years=today.getFullYear()-birth.getFullYear();
+  let months=today.getMonth()-birth.getMonth();
+  let days=today.getDate()-birth.getDate();
+  if(days<0){months--;days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();}
+  if(months<0){years--;months+=12;}
+  r.textContent=years+' years, '+months+' months, '+days+' days';
 }
 
 function countWords(){
- let t=document.getElementById('wordText').value.trim();
- let words=t?t.split(/\s+/).length:0;
- document.getElementById('r4').textContent=
- 'Words: '+words+' | Characters: '+document.getElementById('wordText').value.length;
+  const t=document.getElementById('wordText').value;
+  const words=t.trim()?t.trim().split(/\s+/).length:0;
+  document.getElementById('r4').textContent='Words: '+words+' | Characters: '+t.length;
 }
 
 function convertCase(type){
- let t=document.getElementById('caseText').value;
- if(type==='upper')t=t.toUpperCase();
- if(type==='lower')t=t.toLowerCase();
- if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
- document.getElementById('caseText').value=t;
- document.getElementById('r5').textContent='Text converted successfully.';
+  let t=document.getElementById('caseText').value;
+  if(type==='upper')t=t.toUpperCase();
+  if(type==='lower')t=t.toLowerCase();
+  if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+  document.getElementById('caseText').value=t;
+  document.getElementById('r5').textContent='Text converted successfully.';
 }
 </script>
 </body>
