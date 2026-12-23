@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://quicknest-tools.georgebillyt1.workers.dev/sitemap.xml
