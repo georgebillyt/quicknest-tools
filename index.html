@@ -276,6 +276,29 @@ footer .copyright{margin-top:20px;color:#9aabba}
  .container{margin:40px auto}
  .tool{padding:20px}
 }
+
+.tool-info {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+  line-height: 1.7;
+}
+
+.tool-info h3 {
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+.tool-info h4 {
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+.tool-info p,
+.tool-info li {
+  line-height: 1.7;
+}
+
 </style>
 <meta name="google-site-verification" content="JvBZ4ZD7Qb9w0BCTzDW-JKJ9ueAx-vGjlLfe0s5SR_Q" />
 </head>
@@ -363,17 +386,54 @@ footer .copyright{margin-top:20px;color:#9aabba}
 
   </div>
 
-  <section class="tool" id="percentage">
-    <button class="close-tool" onclick="closeTools()">✕ Close</button>
-    <h2>Percentage Calculator</h2>
-    <p>Find what percentage of a number is.</p>
-    <label>Percentage (%)</label>
-    <input type="number" id="p1" placeholder="Example: 20">
-    <label>Total number</label>
-    <input type="number" id="p2" placeholder="Example: 500">
-    <button class="action" onclick="percentage()">Calculate</button>
-    <div class="result" id="r1" aria-live="polite"></div>
-  </section>
+  
+<section class="tool" id="percentage">
+  <button class="close-tool" onclick="closeTools()">✕ Close</button>
+
+  <h2>Percentage Calculator</h2>
+  <p>Find what percentage of a number is with this free online percentage calculator.</p>
+
+  <label>Percentage (%)</label>
+  <input type="number" id="p1" placeholder="Example: 20">
+
+  <label>Total number</label>
+  <input type="number" id="p2" placeholder="Example: 500">
+
+  <button class="action" onclick="percentage()">Calculate</button>
+
+  <div class="result" id="r1" aria-live="polite"></div>
+
+  <div class="tool-info">
+    <h3>How to Calculate a Percentage</h3>
+    <p>To calculate a percentage of a number, divide the percentage by 100 and multiply the result by the total number.</p>
+
+    <h3>Percentage Formula</h3>
+    <p><strong>Result = (Percentage ÷ 100) × Total Number</strong></p>
+
+    <h3>Example</h3>
+    <p>What is 20% of 500?</p>
+    <p>(20 ÷ 100) × 500 = <strong>100</strong></p>
+
+    <h3>How to Use This Calculator</h3>
+    <ol>
+      <li>Enter the percentage value.</li>
+      <li>Enter the total number.</li>
+      <li>Click the Calculate button.</li>
+      <li>Your result will appear below.</li>
+    </ol>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <h4>1. What is a percentage?</h4>
+    <p>A percentage is a way of expressing a number as a fraction of 100.</p>
+
+    <h4>2. How do I calculate 10% of a number?</h4>
+    <p>Multiply the number by 0.10 to find 10% of it.</p>
+
+    <h4>3. Is this percentage calculator free?</h4>
+    <p>Yes, QuickNest Tools provides this percentage calculator free to use.</p>
+  </div>
+</section>
 
   <section class="tool" id="discount">
     <button class="close-tool" onclick="closeTools()">✕ Close</button>
