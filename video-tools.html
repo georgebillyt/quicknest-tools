@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Video Tools - QuickNest Tools</title>
+<meta name="description" content="Use free video tools to preview your own videos, check video details and create thumbnails online.">
+<meta name="robots" content="index,follow">
+
+<style>
+:root {
+  --navy:#101c2c;
+  --green:#117a65;
+  --green-dark:#0d6654;
+  --bg:#f5f8fa;
+  --white:#ffffff;
+  --text:#182635;
+  --muted:#526273;
+  --border:#e5ebef;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+  color:#62d8b5;
+  text-decoration:none;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+
+.container {
+  width:min(1000px,92%);
+  margin:45px auto;
+}
+
+.hero {
+  background:linear-gradient(130deg,#101c2c,#203f55);
+  color:white;
+  text-align:center;
+  padding:55px 20px;
+}
+
+.hero h1 {
+  font-size:clamp(30px,5vw,42px);
+  margin-bottom:10px;
+}
+
+.hero p {
+  color:#d0dce5;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:25px;
+  margin-bottom:22px;
+}
+
+.panel h2 {
+  margin-bottom:12px;
+}
+
+.upload-area {
+  border:2px dashed #a9c9bf;
+  border-radius:12px;
+  padding:35px 15px;
+  text-align:center;
+  background:#f8fcfa;
+}
+
+.upload-area input {
+  display:block;
+  max-width:100%;
+  margin:18px auto 0;
+}
+
+button {
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:12px 19px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+button:hover {
+  background:var(--green-dark);
+}
+
+video {
+  width:100%;
+  max-height:450px;
+  background:#101c2c;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+.details {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:15px;
+}
+
+.detail {
+  background:#f5f8fa;
+  padding:13px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+
+.detail strong {
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.detail span {
+  font-weight:bold;
+}
+
+#thumbnailCanvas {
+  display:none;
+  width:100%;
+  max-width:500px;
+  border-radius:8px;
+  margin-top:15px;
+}
+
+.note {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+}
+
+footer {
+  background:var(--navy);
+  color:#d2dce5;
+  text-align:center;
+  padding:30px 15px;
+}
+
+footer a {
+  color:#76dfbd;
+  text-decoration:none;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction:column;
+  }
+
+  nav a {
+    margin:0 7px;
+  }
+
+  .details {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">QuickNest Tools</a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">All Tools</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Video & Media Tools</h1>
+  <p>Preview your videos, check video details and create thumbnails.</p>
+</section>
+
+<main class="container">
+
+  <section class="panel">
+    <h2>Choose Your Video</h2>
+
+    <div class="upload-area">
+      <h3>Upload a Video from Your Device</h3>
+      <p>Select a video file to get started.</p>
+
+      <input
+        type="file"
+        id="videoFile"
+        accept="video/*"
+      >
+    </div>
+
+    <p class="note">
+      Your selected video is processed locally in your browser.
+      It is not uploaded to QuickNest Tools.
+    </p>
+  </section>
+
+  <section class="panel" id="previewPanel" hidden>
+    <h2>Video Preview</h2>
+
+    <video id="videoPreview" controls></video>
+
+    <div class="details">
+      <div class="detail">
+        <strong>File Name</strong>
+        <span id="fileName">-</span>
+      </div>
+
+      <div class="detail">
+        <strong>File Size</strong>
+        <span id="fileSize">-</span>
+      </div>
+
+      <div class="detail">
+        <strong>Duration</strong>
+        <span id="duration">-</span>
+      </div>
+
+      <div class="detail">
+        <strong>Video Resolution</strong>
+        <span id="resolution">-</span>
+      </div>
+
+      <div class="detail">
+        <strong>Video Format</strong>
+        <span id="format">-</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="thumbnailPanel" hidden>
+    <h2>Video Thumbnail Maker</h2>
+
+    <p>
+      Play your video and pause at the frame you want
+      to use as your thumbnail.
+    </p>
+
+    <button id="captureButton" type="button">
+      Capture Current Frame
+    </button>
+
+    <canvas id="thumbnailCanvas"></canvas>
+
+    <br>
+
+    <button id="downloadButton" type="button" hidden>
+      Download Thumbnail
+    </button>
+
+    <p class="note">
+      The thumbnail is created from your own video.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>QuickNest Tools</strong></p>
+  <p>Simple Tools. Smarter Everyday.</p>
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="index.html#tools">All Tools</a> |
+    <a href="index.html#contact">Contact</a>
+  </p>
+  <p>© 2026 QuickNest Tools. All rights reserved.</p>
+</footer>
+
+<script>
+const videoFile = document.getElementById("videoFile");
+const video = document.getElementById("videoPreview");
+const previewPanel = document.getElementById("previewPanel");
+const thumbnailPanel = document.getElementById("thumbnailPanel");
+const canvas = document.getElementById("thumbnailCanvas");
+
+let currentVideoURL = null;
+
+videoFile.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("video/")) {
+    alert("Please select a valid video file.");
+    this.value = "";
+    return;
+  }
+
+  if (currentVideoURL) {
+    URL.revokeObjectURL(currentVideoURL);
+  }
+
+  currentVideoURL = URL.createObjectURL(file);
+  video.src = currentVideoURL;
+
+  document.getElementById("fileName").textContent = file.name;
+
+  document.getElementById("fileSize").textContent =
+    (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+  document.getElementById("format").textContent =
+    file.type || "Unknown";
+
+  previewPanel.hidden = false;
+  thumbnailPanel.hidden = false;
+
+  canvas.style.display = "none";
+  document.getElementById("downloadButton").hidden = true;
+});
+
+video.addEventListener("loadedmetadata", function() {
+  const totalSeconds = Math.floor(video.duration);
+
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  document.getElementById("duration").textContent =
+    minutes + " min " + seconds + " sec";
+
+  document.getElementById("resolution").textContent =
+    video.videoWidth + " × " + video.videoHeight;
+});
+
+document.getElementById("captureButton").addEventListener(
+  "click",
+  function() {
+
+    if (!video.src || video.readyState < 2) {
+      alert("Please load a video first.");
+      return;
+    }
+
+    if (video.seeking || video.videoWidth === 0) {
+      alert("Please wait for the video to load.");
+      return;
+    }
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext("2d");
+
+    context.drawImage(
+      video,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    canvas.style.display = "block";
+
+    document.getElementById("downloadButton").hidden = false;
+  }
+);
+
+document.getElementById("downloadButton").addEventListener(
+  "click",
+  function() {
+
+    canvas.toBlob(function(blob) {
+
+      if (!blob) {
+        alert("Could not create the thumbnail.");
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "quicknest-video-thumbnail.png";
+
+      link.click();
+
+      setTimeout(function() {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+    }, "image/png");
+  }
+);
+
+window.addEventListener("beforeunload", function() {
+  if (currentVideoURL) {
+    URL.revokeObjectURL(currentVideoURL);
+  }
+});
+</script>
+
+</body>
+</html>
