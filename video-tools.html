@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="QuickNest Tools Video Link Checker. Enter a video URL to identify its platform and view safe saving options.">
 <title>Video Link Checker - QuickNest Tools</title>
+<meta name="description" content="Check supported video links with QuickNest Tools.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172337}
@@ -18,8 +18,8 @@ p{color:#667085;line-height:1.6}
 .input-row{display:flex;gap:10px;margin:28px 0 15px}
 input{flex:1;min-width:0;padding:16px;border:1px solid #ccd5e1;border-radius:8px;font-size:15px}
 button{border:0;background:#1769e0;color:white;padding:0 24px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
-button:hover{background:#1053b8}
-#result{margin-top:20px;padding:15px;border-radius:8px;background:#f0f5fc;display:none;text-align:left}
+button:disabled{opacity:.6;cursor:wait}
+#result{margin-top:20px;padding:15px;border-radius:8px;background:#f0f5fc;display:none;text-align:left;line-height:1.7}
 .note{font-size:13px;margin-top:22px}
 footer{text-align:center;padding:25px;color:#667085}
 footer a{color:#1769e0;text-decoration:none;margin:0 8px}
@@ -27,21 +27,16 @@ footer a{color:#1769e0;text-decoration:none;margin:0 8px}
 </style>
 </head>
 <body>
-<header>
-<a href="index.html">QuickNest Tools</a>
-</header>
+<header><a href="index.html">QuickNest Tools</a></header>
 <main>
 <div class="panel">
 <h1>Video Link Checker</h1>
-<p>Paste a video link below to identify its platform and check available saving options.</p>
-
+<p>Paste a video link to identify its platform and check available options.</p>
 <div class="input-row">
 <input id="videoUrl" type="url" placeholder="Paste video URL here..." aria-label="Video URL">
-<button onclick="checkVideo()">Check Link</button>
+<button id="checkButton" onclick="checkVideo()">Check Link</button>
 </div>
-
 <div id="result" role="status" aria-live="polite"></div>
-
 <p class="note">Only save videos you own or have permission to download. Platform restrictions and copyright rules apply.</p>
 </div>
 </main>
@@ -52,40 +47,45 @@ footer a{color:#1769e0;text-decoration:none;margin:0 8px}
 <a href="terms.html">Terms</a>
 <p>© 2026 QuickNest Tools. All rights reserved.</p>
 </footer>
-
 <script>
-function checkVideo(){
+async function checkVideo(){
  const input=document.getElementById("videoUrl");
+ const button=document.getElementById("checkButton");
  const result=document.getElementById("result");
  const value=input.value.trim();
 
  result.style.display="block";
-
  if(!value){
   result.textContent="Please paste a video URL first.";
   return;
  }
 
- let url;
+ button.disabled=true;
+ button.textContent="Checking...";
+ result.textContent="Checking your link...";
+
  try{
-  url=new URL(value);
-  if(!["http:","https:"].includes(url.protocol)) throw new Error();
- }catch(e){
-  result.textContent="Please enter a valid video URL.";
-  return;
+  const res=await fetch("https://quicknest-video-api.georgebillyt1.workers.dev/check-url",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({url:value})
+  });
+  const data=await res.json();
+
+  if(!res.ok) throw new Error(data.error||"Unable to check URL.");
+
+  result.textContent=
+   "Platform: "+data.platform+
+   "\nWebsite: "+data.host+
+   "\n\nDownload availability: Not currently supported through this checker."+
+   "\n\n"+data.message;
+  result.style.whiteSpace="pre-line";
+ }catch(error){
+  result.textContent="Unable to connect to the video API. Please try again.";
+ }finally{
+  button.disabled=false;
+  button.textContent="Check Link";
  }
-
- const host=url.hostname.toLowerCase().replace(/^www\./,"");
- let platform="Unknown platform";
-
- if(host==="youtube.com"||host==="youtu.be"||host.endsWith(".youtube.com")) platform="YouTube";
- else if(host==="facebook.com"||host.endsWith(".facebook.com")||host==="fb.watch") platform="Facebook";
- else if(host==="instagram.com"||host.endsWith(".instagram.com")) platform="Instagram";
- else if(host==="tiktok.com"||host.endsWith(".tiktok.com")) platform="TikTok";
-
- result.innerHTML="<strong>Platform:</strong> "+platform+
- "<br><br><strong>Website:</strong> "+host+
- "<br><br>This page checks the link only. It does not download videos. For saving, use the platform's official options or an authorized source.";
 }
 </script>
 </body>
