@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Video Link Checker - QuickNest Tools</title>
-<meta name="description" content="Check supported video links with QuickNest Tools.">
+<meta name="description" content="Check video links and open authorized direct video files with QuickNest Tools.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172337}
@@ -17,13 +17,14 @@ h1{font-size:30px;margin:0 0 12px}
 p{color:#667085;line-height:1.6}
 .input-row{display:flex;gap:10px;margin:28px 0 15px}
 input{flex:1;min-width:0;padding:16px;border:1px solid #ccd5e1;border-radius:8px;font-size:15px}
-button{border:0;background:#1769e0;color:white;padding:0 24px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
+button,.download-btn{border:0;background:#1769e0;color:white;padding:15px 24px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
 button:disabled{opacity:.6;cursor:wait}
-#result{margin-top:20px;padding:15px;border-radius:8px;background:#f0f5fc;display:none;text-align:left;line-height:1.7}
+#result{margin-top:20px;padding:18px;border-radius:8px;background:#f0f5fc;display:none;text-align:left;line-height:1.7;overflow-wrap:anywhere}
+.download-btn{margin-top:15px}
 .note{font-size:13px;margin-top:22px}
 footer{text-align:center;padding:25px;color:#667085}
 footer a{color:#1769e0;text-decoration:none;margin:0 8px}
-@media(max-width:550px){.input-row{flex-direction:column}button{padding:15px}}
+@media(max-width:550px){.input-row{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -31,13 +32,16 @@ footer a{color:#1769e0;text-decoration:none;margin:0 8px}
 <main>
 <div class="panel">
 <h1>Video Link Checker</h1>
-<p>Paste a video link to identify its platform and check available options.</p>
+<p>Paste a video page link or direct video file URL below.</p>
+
 <div class="input-row">
 <input id="videoUrl" type="url" placeholder="Paste video URL here..." aria-label="Video URL">
 <button id="checkButton" onclick="checkVideo()">Check Link</button>
 </div>
+
 <div id="result" role="status" aria-live="polite"></div>
-<p class="note">Only save videos you own or have permission to download. Platform restrictions and copyright rules apply.</p>
+
+<p class="note">Only open or save videos you own or have permission to use. Downloads depend on the video host's settings and permissions.</p>
 </div>
 </main>
 <footer>
@@ -47,6 +51,7 @@ footer a{color:#1769e0;text-decoration:none;margin:0 8px}
 <a href="terms.html">Terms</a>
 <p>© 2026 QuickNest Tools. All rights reserved.</p>
 </footer>
+
 <script>
 async function checkVideo(){
  const input=document.getElementById("videoUrl");
@@ -55,8 +60,48 @@ async function checkVideo(){
  const value=input.value.trim();
 
  result.style.display="block";
+ result.replaceChildren();
+
  if(!value){
   result.textContent="Please paste a video URL first.";
+  return;
+ }
+
+ let parsed;
+ try{
+  parsed=new URL(value);
+  if(!["https:","http:"].includes(parsed.protocol)) throw new Error();
+ }catch{
+  result.textContent="Please enter a valid HTTP or HTTPS URL.";
+  return;
+ }
+
+ if(parsed.username || parsed.password){
+  result.textContent="URLs containing login credentials are not supported.";
+  return;
+ }
+
+ const path=parsed.pathname.toLowerCase();
+ const extensions=[".mp4",".webm",".mov",".m4v"];
+ const isDirect=extensions.some(ext=>path.endsWith(ext));
+
+ if(isDirect){
+  result.append("Direct video file link detected.");
+  const info=document.createElement("p");
+  info.textContent="File address: "+parsed.hostname;
+  result.append(info);
+
+  const link=document.createElement("a");
+  link.className="download-btn";
+  link.href=parsed.href;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.textContent="Open / Download Video";
+  result.append(link);
+
+  const note=document.createElement("p");
+  note.textContent="The video host controls whether the file can be downloaded. If it opens in a player, use its available download controls.";
+  result.append(note);
   return;
  }
 
@@ -68,19 +113,19 @@ async function checkVideo(){
   const res=await fetch("https://quicknest-video-api.georgebillyt1.workers.dev/check-url",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({url:value})
+   body:JSON.stringify({url:parsed.href})
   });
-  const data=await res.json();
 
+  const data=await res.json();
   if(!res.ok) throw new Error(data.error||"Unable to check URL.");
 
   result.textContent=
    "Platform: "+data.platform+
    "\nWebsite: "+data.host+
-   "\n\nDownload availability: Not currently supported through this checker."+
+   "\n\nDirect file download: Not detected."+
    "\n\n"+data.message;
   result.style.whiteSpace="pre-line";
- }catch(error){
+ }catch{
   result.textContent="Unable to connect to the video API. Please try again.";
  }finally{
   button.disabled=false;
